@@ -9,27 +9,27 @@
 
 ## 🚀 Deployment Steps
 
-### Step 1: Upload Files to Server
+### Step 1: Files Already on Server
 
-Upload these files to your Ubuntu server (you can use `scp`, `rsync`, or any file transfer method):
+Since your files are already in `/home/ubuntu/ltireports`, we'll work directly from there:
 
 ```bash
-# On your local machine
-scp -r * user@your-server-ip:/tmp/ltireporter-deployment/
+# Files are located at:
+/home/ubuntu/ltireports/
 ```
 
 ### Step 2: Connect to Server and Run Deployment
 
 ```bash
 # SSH into your server
-ssh user@your-server-ip
+ssh ubuntu@your-server-ip
 
-# Move to deployment directory
-cd /tmp/ltireporter-deployment
+# Move to your project directory
+cd /home/ubuntu/ltireports
 
 # Make deployment script executable and run it
-chmod +x complete-deploy.sh
-sudo ./complete-deploy.sh
+chmod +x deploy-from-source.sh
+sudo ./deploy-from-source.sh
 ```
 
 ### Step 3: DNS Configuration
@@ -69,15 +69,25 @@ Ensure your DNS records are set up:
 
 ### Update Application Code
 
+Use the provided update script for safe updates:
+
 ```bash
-# Stop the service
-sudo systemctl stop ltireporter.service
+# From /home/ubuntu/ltireports directory
+cd /home/ubuntu/ltireports
 
-# Update your code in /home/ltireporter/ltireporter/
-# (Upload new app2.py or other files)
+# Make any changes to app2.py or other files
+# Then run the update script
+sudo ./update-app.sh
+```
 
-# Restart the service
-sudo systemctl start ltireporter.service
+### Complete Cleanup (if needed)
+
+To completely remove the LTI Reporter installation:
+
+```bash
+# From /home/ubuntu/ltireports directory
+cd /home/ubuntu/ltireports
+sudo ./cleanup.sh
 ```
 
 ### SSL Certificate Renewal
