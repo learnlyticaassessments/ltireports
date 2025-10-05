@@ -2,7 +2,7 @@
 # Save this as: /home/ltireporter/ltireporter/.streamlit/config.toml
 
 [server]
-port = 8501
+port = 8555
 address = "127.0.0.1"
 headless = true
 enableCORS = false
